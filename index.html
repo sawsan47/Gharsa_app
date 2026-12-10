@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة غرسة الذكية | نحو بيئة خضراء مستدامة</title>
+    
+    <!-- تحميل خط تجوال وكايرو من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعداد ألوان وخطوط Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: '#104E3B',
+                        emeraldEco: '#1D8A68',
+                        softMint: '#E1F2EB',
+                        warmGold: '#D99B26',
+                        offWhite: '#F6F9F7',
+                    },
+                    boxShadow: {
+                        'eco': '0 10px 30px -5px rgba(16, 78, 59, 0.08)',
+                        'eco-hover': '0 20px 35px -5px rgba(16, 78, 59, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات إضافية لتحسين التمرير والرسوم المتحركة */
+        body {
+            background-color: #F6F9F7;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        .glass-nav {
+            background: rgba(246, 249, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-color: #104E3B;
+            background-image: radial-gradient(rgba(225, 242, 235, 0.12) 1.5px, transparent 1.5px), radial-gradient(rgba(217, 155, 38, 0.08) 1.5px, #104E3B 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F9F7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1D8A68;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #104E3B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emeraldEco selection:text-white">
+
+    <!-- شريط التنقل العلوي الثابت -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-forest/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار واسم المنصة -->
+                <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center shadow-md group-hover:bg-emeraldEco transition-colors">
+                        <!-- أيقونة ورقة شجر ذكية SVG -->
+                        <svg class="w-6 h-6 text-softMint" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.97 0-9-4.03-9-9 0-4.97 9-11 9-11s9 6.03 9 11c0 4.97-4.03 9-9 9z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10m0 4l-3-3m3 1l3-3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl text-forest block leading-tight">منصة غرسة الذكية</span>
+                        <span class="text-xs font-medium text-emeraldEco">نحو بيئة خضراء مستدامة 🌱</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات المتوسطة والكبيرة -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-bold text-slate-700">
+                    <a href="#about" class="hover:text-emeraldEco transition-colors py-2">عن المشروع</a>
+                    <a href="#recommender" class="hover:text-emeraldEco transition-colors py-2">مستشار النباتات</a>
+                    <a href="#doctor" class="hover:text-emeraldEco transition-colors py-2">طبيب النباتات</a>
+                    <a href="#tracker" class="hover:text-emeraldEco transition-colors py-2">حاسبة الأثر وسجل الشتلات</a>
+                </nav>
+
+                <!-- أزرار الإجراءات السريعة -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#tracker" onclick="focusSeedlingInput()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold bg-warmGold text-white shadow-md hover:bg-amber-600 active:scale-95 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>سجل الشتلة</span>
+                    </a>
+
+                    <!-- زر القائمة للجوال -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-forest bg-softMint/70 hover:bg-softMint focus:outline-none" aria-label="القائمة">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-forest/10 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-softMint hover:text-forest">عن المشروع</a>
+            <a href="#recommender" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-softMint hover:text-forest">مستشار النباتات</a>
+            <a href="#doctor" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-softMint hover:text-forest">طبيب النباتات</a>
+            <a href="#tracker" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-softMint hover:text-forest">حاسبة الأثر وسجل الشتلات</a>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي (Hero Section) -->
+    <section id="top" class="hero-pattern text-white relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- دوائر زخرفية ناعمة -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-emeraldEco/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-warmGold/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- النصوص والأزرار -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-softMint text-xs sm:text-sm font-bold backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-warmGold animate-ping"></span>
+                        <span>داعمة لمبادرة السعودية الخضراء ورؤية 2030</span>
+                    </div>
+
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-tight">
+                        ازرع بذكاء.. واعتنِ بكل <span class="text-warmGold underline decoration-wavy decoration-warmGold/40 underline-offset-8">غرسة</span> لتزدهر بيئتنا
+                    </h1>
+
+                    <p class="text-softMint/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <strong>منصة غرسة الذكية</strong> هي منصة رقمية تفاعلية توظف تقنيات الذكاء الاصطناعي لمساعدة الطلاب والأسر على اختيار النباتات الملائمة لمناخنا المحلي، تشخيص أمراض النباتات فوراً، وتوثيق الأثر البيئي لكل شتلة تُزرع.
+                    </p>
+
+                    <!-- أزرار التفاعل الرئيسية -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#recommender" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-warmGold text-white font-heading font-bold text-base shadow-lg hover:bg-amber-600 hover:-translate-y-0.5 transition-all">
+                            <span>🌿 ابدأ التوصية الذكية</span>
+                            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+
+                        <a href="#doctor" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-heading font-bold text-base backdrop-blur-sm transition-all">
+                            <span>🩺 شخّص حالة نباتك</span>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-warmGold">+90%</div>
+                            <div class="text-xs sm:text-sm text-softMint/80">نسبة بقاء الشتلات</div>
+                        </div>
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white">6+</div>
+                            <div class="text-xs sm:text-sm text-softMint/80">نباتات محلية ومنزلية</div>
+                        </div>
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-softMint">فوري</div>
+                            <div class="text-xs sm:text-sm text-softMint/80">تشخيص ذكي للأعراض</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية تفاعلية في اليسار -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 relative">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-emeraldEco text-white text-xs font-bold">محاكاة المساعد الذكي</span>
+                            <span class="text-softMint text-xs font-medium">حالة البيئة: مثالية للتشجير</span>
+                        </div>
+
+                        <!-- رسم توضيحي لنبات ينمو -->
+                        <div class="bg-forest/60 rounded-2xl p-6 flex flex-col items-center justify-center text-center border border-white/10">
+                            <div class="w-24 h-24 rounded-full bg-softMint/15 flex items-center justify-center mb-4 ring-4 ring-warmGold/30">
+                                <span class="text-5xl">🌳</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white">شجرة السدر البلدي</h3>
+                            <p class="text-xs text-softMint/80 mt-1">مقاومة للحرارة العالية • قليلة الاستهلاك للمياه</p>
+                            <div class="mt-4 w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-warmGold h-2.5 rounded-full" style="width: 88%"></div>
+                            </div>
+                            <div class="flex justify-between w-full text-[11px] text-softMint/80 mt-1.5">
+                                <span>ملاءمة المناخ: 88%</span>
+                                <span>امتصاص CO₂: 22 كجم/سنة</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
+                                <span class="text-warmGold font-bold block mb-1">💡 نصيحة اليوم</span>
+                                <span class="text-softMint/90">الري في الصباح الباكر يقلل تبخر المياه بنسبة 40%.</span>
+                            </div>
+                            <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
+                                <span class="text-softMint font-bold block mb-1">🎯 هدف الاستدامة</span>
+                                <span class="text-softMint/90">غرس 100 شتلة في المجتمع المحلي هذا الموسم.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الأول: عن المشروع (فكرة المشروع، المشكلة والاحتياج، الأهداف، الفئة المستهدفة) -->
+    <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-softMint text-forest font-bold text-xs sm:text-sm">
+                رؤية المنصة ورسالتها البيئية
+            </span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest">
+                عن مشروع «منصة غرسة الذكية»
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                فكرة المشروع تقوم على توظيف التقنية الحديثة والذكاء الاصطناعي لتقديم مرشد زراعي ذكي يدعم مبادرات التشجير المنزلي والمدرسي ويرفع الوعي البيئي المستدام.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- بطاقة 1: فكرة المشروع -->
+            <div class="bg-white rounded-3xl p-6 shadow-eco hover:shadow-eco-hover transition-all border border-forest/5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emeraldEco/15 text-emeraldEco flex items-center justify-center text-2xl mb-4">
+                        💡
+                    </div>
+                    <h3 class="font-heading font-extrabold text-lg text-forest mb-2.5">فكرة المشروع</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        منصة ويب ذكية تفاعلية تساعد الأفراد والطلاب على اختيار النباتات المناسبة لمناخهم المحلي، وتشخيص مشكلات الأوراق فوراً، ومتابعة النمو والأثر البيئي.
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emeraldEco">
+                    <span>ابتكار رقمي أخضر</span>
+                    <span>01</span>
+                </div>
+            </div>
+
+            <!-- بطاقة 2: المشكلة والاحتياج -->
+            <div class="bg-white rounded-3xl p-6 shadow-eco hover:shadow-eco-hover transition-all border border-forest/5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-warmGold flex items-center justify-center text-2xl mb-4">
+                        ⚠️
+                    </div>
+                    <h3 class="font-heading font-extrabold text-lg text-forest mb-2.5">المشكلة والاحتياج</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ذبول الكثير من الشتلات بسبب اختيار نباتات غير ملائمة للمناخ، أو أخطاء الري، وصعوبة تشخيص الآفات النباتية مبكراً لغياب مرشد زراعي مبسط.
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-warmGold">
+                    <span>الحاجة لإرشاد ذكي فوري</span>
+                    <span>02</span>
+                </div>
+            </div>
+
+            <!-- بطاقة 3: أهداف المشروع -->
+            <div class="bg-white rounded-3xl p-6 shadow-eco hover:shadow-eco-hover transition-all border border-forest/5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-softMint text-forest flex items-center justify-center text-2xl mb-4">
+                        🎯
+                    </div>
+                    <h3 class="font-heading font-extrabold text-lg text-forest mb-2.5">أهداف المشروع</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-emeraldEco font-bold">✓</span>
+                            <span>ترشيح النباتات الموفرة للمياه.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emeraldEco font-bold">✓</span>
+                            <span>تقديم علاج بيئي آمن لأمراض النبات.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emeraldEco font-bold">✓</span>
+                            <span>تعزيز ثقافة التشجير المستدام.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-forest">
+                    <span>دعم السعودية الخضراء</span>
+                    <span>03</span>
+                </div>
+            </div>
+
+            <!-- بطاقة 4: الفئة المستهدفة -->
+            <div class="bg-white rounded-3xl p-6 shadow-eco hover:shadow-eco-hover transition-all border border-forest/5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-forest text-softMint flex items-center justify-center text-2xl mb-4">
+                        👥
+                    </div>
+                    <h3 class="font-heading font-extrabold text-lg text-forest mb-2.5">الفئة المستهدفة</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        طلاب وطالبات المدارس، المشرفون على الأندية البيئية، والأسر المهتمة بالزراعة المنزلية وتجميل الحدائق والبيئة المحيطة.
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emeraldEco">
+                    <span>متاحة للجميع بسهولة</span>
+                    <span>04</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الثاني: مستشار النباتات الذكي (Smart Plant Advisor) -->
+    <section id="recommender" class="py-16 sm:py-24 bg-softMint/50 border-y border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-forest text-white font-bold text-xs sm:text-sm">
+                    الأداة الذكية الأولى
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest">
+                    🌿 مستشار النباتات الذكي
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    حددي ظروف المكان ومستوى الري والهدف المطلوب، وسيقترح المستشار أفضل النباتات المناسبة لبيئتكِ.
+                </p>
+            </div>
+
+            <!-- لوحة التحكم والفلترة -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-eco border border-forest/10 mb-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- اختيار الموقع -->
+                    <div>
+                        <label class="block font-heading font-bold text-forest text-sm mb-2.5">
+                            1. موقع الزراعة:
+                        </label>
+                        <div class="grid grid-cols-3 gap-2" id="locationOptions">
+                            <button type="button" data-value="all" onclick="setFilter('location', 'all', this)" class="filter-btn active-filter py-3 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-forest text-white border-forest">
+                                الكل
+                            </button>
+                            <button type="button" data-value="indoor" onclick="setFilter('location', 'indoor', this)" class="filter-btn py-3 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-offWhite text-slate-700 border-slate-200 hover:border-emeraldEco">
+                                🏠 داخلي
+                            </button>
+                            <button type="button" data-value="outdoor" onclick="setFilter('location', 'outdoor', this)" class="filter-btn py-3 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-offWhite text-slate-700 border-slate-200 hover:border-emeraldEco">
+                                ☀️ خارجي
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- اختيار احتياج الري -->
+                    <div>
+                        <label class="block font-heading font-bold text-forest text-sm mb-2.5">
+                            2. احتياج الري:
+                        </label>
+                        <div class="grid grid-cols-3 gap-2" id="waterOptions">
+                            <button type="button" data-value="all" onclick="setFilter('water', 'all', this)" class="filter-btn active-filter py-3 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-forest text-white border-forest">
+                                الكل
+                            </button>
+                            <button type="button" data-value="low" onclick="setFilter('water', 'low', this)" class="filter-btn py-3 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-offWhite text-slate-700 border-slate-200 hover:border-emeraldEco">
+                                💧 قليل
+                            </button>
+                            <button type="button" data-value="medium" onclick="setFilter('water', 'medium', this)" class="filter-btn py-3 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-offWhite text-slate-700 border-slate-200 hover:border-emeraldEco">
+                                💧💧 متوسط
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- اختيار الهدف -->
+                    <div>
+                        <label class="block font-heading font-bold text-forest text-sm mb-2.5">
+                            3. الهدف من الزراعة:
+                        </label>
+                        <div class="grid grid-cols-2 gap-2" id="goalOptions">
+                            <button type="button" data-value="all" onclick="setFilter('goal', 'all', this)" class="filter-btn active-filter py-2.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-forest text-white border-forest">
+                                الكل
+                            </button>
+                            <button type="button" data-value="air" onclick="setFilter('goal', 'air', this)" class="filter-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-offWhite text-slate-700 border-slate-200 hover:border-emeraldEco">
+                                🍃 تنقية الهواء
+                            </button>
+                            <button type="button" data-value="shade" onclick="setFilter('goal', 'shade', this)" class="filter-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-offWhite text-slate-700 border-slate-200 hover:border-emeraldEco">
+                                🌳 ظل وتشجير
+                            </button>
+                            <button type="button" data-value="ornamental" onclick="setFilter('goal', 'ornamental', this)" class="filter-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-offWhite text-slate-700 border-slate-200 hover:border-emeraldEco">
+                                🌸 زينة وعطرية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر التشغيل وإعادة الضبط -->
+                <div class="mt-7 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div id="filterSummaryText" class="text-xs sm:text-sm text-slate-600 font-medium">
+                        يتم عرض <span class="font-bold text-forest">6 نباتات</span> مناسبة. اختري الخيارات أعلاه للتخصيص.
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button type="button" onclick="resetFilters()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                            إعادة ضبط
+                        </button>
+                        <button type="button" onclick="recommendPlants(true)" class="flex-2 sm:flex-initial px-7 py-3 rounded-xl bg-emeraldEco hover:bg-forest text-white font-heading font-bold text-sm shadow-md active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <span>✨ اقترح النبات المناسب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة عرض النباتات المقترحة -->
+            <div id="plantsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم تعبئتها ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الثالث: طبيب النباتات الذكي (AI Plant Symptom Doctor) -->
+    <section id="doctor" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-warmGold font-bold text-xs sm:text-sm">
+                الأداة الذكية الثانية
+            </span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest">
+                🩺 طبيب النباتات الذكي
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+                لاحظتِ تغيراً في أوراق أو نمو نباتك؟ اختاري العرض الظاهر للحصول على تشخيص فوري وخطة علاج بيئية آمنة.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- قائمة الأعراض التفاعلية -->
+            <div class="lg:col-span-5 space-y-3">
+                <h3 class="font-heading font-bold text-lg text-forest mb-3">اختاري العرض الذي تلاحظينه:</h3>
+
+                <button type="button" onclick="diagnoseSymptom('yellowLeaves', this)" class="symptom-btn w-full text-right p-4 sm:p-5 rounded-2xl bg-forest text-white shadow-md border-2 border-forest transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl bg-white/15 w-11 h-11 rounded-xl flex items-center justify-center">🍂</span>
+                        <div>
+                            <span class="font-heading font-bold text-base block">اصفرار الأوراق</span>
+                            <span class="text-xs text-softMint/80">تغير لون الأوراق السفلية أو العامة إلى الأصفر</span>
+                        </div>
+                    </div>
+                    <span class="text-warmGold font-bold text-lg">←</span>
+                </button>
+
+                <button type="button" onclick="diagnoseSymptom('wiltDespiteWater', this)" class="symptom-btn w-full text-right p-4 sm:p-5 rounded-2xl bg-white text-slate-800 hover:bg-softMint/40 shadow-eco border-2 border-transparent transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl bg-emerald-50 w-11 h-11 rounded-xl flex items-center justify-center">💧</span>
+                        <div>
+                            <span class="font-heading font-bold text-base block text-forest">ذبول رغم الري</span>
+                            <span class="text-xs text-slate-500">تدلي السيقان وارتخاء الأوراق رغم توفر الماء</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 font-bold text-lg">←</span>
+                </button>
+
+                <button type="button" onclick="diagnoseSymptom('brownTips', this)" class="symptom-btn w-full text-right p-4 sm:p-5 rounded-2xl bg-white text-slate-800 hover:bg-softMint/40 shadow-eco border-2 border-transparent transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl bg-amber-50 w-11 h-11 rounded-xl flex items-center justify-center">🥀</span>
+                        <div>
+                            <span class="font-heading font-bold text-base block text-forest">بقع بنية أو جفاف الأطراف</span>
+                            <span class="text-xs text-slate-500">حواف بنية جافة وهشة أو بقع على سطح الورقة</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 font-bold text-lg">←</span>
+                </button>
+
+                <button type="button" onclick="diagnoseSymptom('slowGrowth', this)" class="symptom-btn w-full text-right p-4 sm:p-5 rounded-2xl bg-white text-slate-800 hover:bg-softMint/40 shadow-eco border-2 border-transparent transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl bg-rose-50 w-11 h-11 rounded-xl flex items-center justify-center">🌱</span>
+                        <div>
+                            <span class="font-heading font-bold text-base block text-forest">بطء النمو</span>
+                            <span class="text-xs text-slate-500">توقف ظهور أوراق جديدة وضعف حجم النبات</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 font-bold text-lg">←</span>
+                </button>
+            </div>
+
+            <!-- لوحة نتيجة التشخيص -->
+            <div class="lg:col-span-7">
+                <div id="diagnosisResultCard" class="bg-white rounded-3xl p-6 sm:p-9 shadow-eco border border-forest/10 fade-in-up">
+                    <!-- المحتوى يتحدث ديناميكياً عند النقر -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الرابع: حاسبة الأثر البيئي وسجل الشتلات (Environmental Impact Calculator & Seedling Tracker) -->
+    <section id="tracker" class="py-16 sm:py-24 bg-forest text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-warmGold font-bold text-xs sm:text-sm border border-white/15">
+                    الأداة الذكية الثالثة • التتبع والأثر
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                    🌍 حاسبة الأثر البيئي وسجل الشتلات
+                </h2>
+                <p class="text-softMint/85 text-sm sm:text-base">
+                    سجّلي شتلاتك المزروعة، وتابعي مهام العناية اليومية لمشاهدة مساهمتكِ المباشرة في تقليل ثاني أكسيد الكربون وإنتاج الأكسجين.
+                </p>
+            </div>
+
+            <!-- بطاقات العدادات الحية للأثر البيئي -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-center">
+                    <div class="text-3xl mb-2">🌱</div>
+                    <div id="statSeedlingsCount" class="font-heading font-extrabold text-3xl sm:text-4xl text-warmGold">3</div>
+                    <div class="text-xs sm:text-sm text-softMint mt-1 font-medium">إجمالي الشتلات المسجلة</div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-center">
+                    <div class="text-3xl mb-2">☁️</div>
+                    <div class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+                        <span id="statCo2Count">42</span> <span class="text-base font-bold text-softMint">كجم/سنة</span>
+                    </div>
+                    <div class="text-xs sm:text-sm text-softMint mt-1 font-medium">امتصاص ثاني أكسيد الكربون</div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-center">
+                    <div class="text-3xl mb-2">🌬️</div>
+                    <div class="font-heading font-extrabold text-3xl sm:text-4xl text-emerald-300">
+                        <span id="statOxygenCount">31</span> <span class="text-base font-bold text-softMint">كجم/سنة</span>
+                    </div>
+                    <div class="text-xs sm:text-sm text-softMint mt-1 font-medium">تقدير إنتاج الأكسجين النقي</div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-center">
+                    <div class="text-3xl mb-2">✅</div>
+                    <div class="font-heading font-extrabold text-3xl sm:text-4xl text-softMint">
+                        <span id="statTasksPercent">67%</span>
+                    </div>
+                    <div class="text-xs sm:text-sm text-softMint mt-1 font-medium">إنجاز مهام العناية اليومية</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- نموذج تسجيل شتلة جديدة + قائمة الشتلات -->
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <h3 class="font-heading font-extrabold text-xl text-forest mb-4 flex items-center gap-2">
+                        <span>🪴 حديقتي الذكية (سجل الشتلات)</span>
+                    </h3>
+
+                    <!-- نموذج الإضافة -->
+                    <form id="addSeedlingForm" onsubmit="handleAddSeedling(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-6 bg-offWhite p-4 rounded-2xl border border-forest/10">
+                        <div class="sm:col-span-5">
+                            <label for="seedlingNameInput" class="sr-only">اسم النبات</label>
+                            <input type="text" id="seedlingNameInput" required placeholder="اسم الشتلة (مثلاً: سدرة الحديقة)" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emeraldEco">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label for="seedlingTypeSelect" class="sr-only">نوع النبات</label>
+                            <select id="seedlingTypeSelect" class="w-full px-3 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emeraldEco">
+                                <option value="22">شجرة ظل (22 كجم CO₂)</option>
+                                <option value="12">شجيرة مزهرة (12 كجم CO₂)</option>
+                                <option value="8">نبات داخلي (8 كجم CO₂)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="submit" class="w-full h-full py-3 px-4 rounded-xl bg-emeraldEco hover:bg-forest text-white font-bold text-sm transition-all cursor-pointer shadow-sm">
+                                + إضافة
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- قائمة الشتلات المسجلة -->
+                    <div id="seedlingsList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                        <!-- يتم تعبئتها ديناميكياً -->
+                    </div>
+                </div>
+
+                <!-- قائمة مهام العناية اليومية التفاعلية -->
+                <div class="lg:col-span-5 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-heading font-extrabold text-xl text-forest">📋 مهام العناية اليومية</h3>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-softMint text-forest">تحديث مباشر</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-5">ضعي علامة صح عند إتمام كل مهمة لرفع مؤشر الالتزام البيئي:</p>
+
+                        <div id="careTasksList" class="space-y-3">
+                            <!-- يتم تعبئتها عبر JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 bg-softMint/50 p-4 rounded-2xl">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🏆</span>
+                            <div class="text-xs text-forest leading-relaxed">
+                                <strong>وسام السفيرة الخضراء:</strong> استمري في ري ومتابعة شتلاتك لمدة 7 أيام متواصلة لتعزيز استدامة حديقتك.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل البسيط والنظيف (Minimalist Footer) -->
+    <footer class="bg-white border-t border-forest/10 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-100">
+                <div class="max-w-md space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center font-bold">🌿</div>
+                        <span class="font-heading font-extrabold text-xl text-forest">منصة غرسة الذكية</span>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        منصة رقمية تفاعلية توظف أدوات الذكاء الاصطناعي لخدمة الاستدامة البيئية، ودعم مبادرات التشجير المنزلي والمدرسي نحو مستقبل أخضر.
+                    </p>
+                </div>
+
+                <!-- روابط التنقل السريعة -->
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm font-bold text-slate-600">
+                    <a href="#about" class="hover:text-emeraldEco transition-colors">عن المشروع</a>
+                    <a href="#recommender" class="hover:text-emeraldEco transition-colors">مستشار النباتات</a>
+                    <a href="#doctor" class="hover:text-emeraldEco transition-colors">طبيب النباتات</a>
+                    <a href="#tracker" class="hover:text-emeraldEco transition-colors">حاسبة الأثر وسجل الشتلات</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 منصة غرسة الذكية — نحو بيئة خضراء مستدامة 🌱</p>
+                <a href="#top" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-softMint text-forest font-bold hover:bg-forest hover:text-white transition-all">
+                    <span>العودة للأعلى</span>
+                    <span>↑</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- إشعار عائم (Toast Notification) بديل لـ alert -->
+    <div id="toastNotification" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-forest text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3 text-sm font-bold">
+            <span id="toastIcon">🌿</span>
+            <span id="toastMessage">تمت الإضافة بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- البرمجة التفاعلية الكاملة للمنصة -->
+    <script>
+        // ==========================================
+        // 1. قاعدة بيانات النباتات (مستشار النباتات الذكي)
+        // ==========================================
+        const plantsDatabase = [
+            {
+                id: 1,
+                name: "شجرة السدر البلدي",
+                emoji: "🌳",
+                location: ["outdoor"],
+                locationLabel: "خارجي (حدائق وأفنية)",
+                water: "low",
+                waterLabel: "قليل (مرة أسبوعياً بعد التأسيس)",
+                goal: ["shade"],
+                goalLabel: "ظل وتشجير",
+                co2: 22,
+                description: "شجرة محلية أصيلة تتحمل درجات الحرارة العالية والجفاف، توفر ظلاً وفيراً وتجذب النحل.",
+                tip: "مثالية للأفنية والحدائق لكونها قليلة الاحتياج للماء ومقاومة للحرارة."
+            },
+            {
+                id: 2,
+                name: "نبات البوتس (اللبلاب)",
+                emoji: "🪴",
+                location: ["indoor"],
+                locationLabel: "داخلي (غرف ومكاتب)",
+                water: "medium",
+                waterLabel: "متوسط (مرتين أسبوعياً)",
+                goal: ["air", "ornamental"],
+                goalLabel: "تنقية الهواء • زينة",
+                co2: 8,
+                description: "من أفضل النباتات الداخلية لتنقية الهواء من السموم، سريع النمو وسهل العناية للمبتدئين.",
+                tip: "ضعه في إضاءة ساطعة غير مباشرة واسقه عند جفاف سطح التربة."
+            },
+            {
+                id: 3,
+                name: "شجرة النيم",
+                emoji: "🌲",
+                location: ["outdoor"],
+                locationLabel: "خارجي (مساحات مفتوحة)",
+                water: "low",
+                waterLabel: "قليل إلى متوسط",
+                goal: ["shade", "air"],
+                goalLabel: "ظل وتشجير • تنقية الهواء",
+                co2: 24,
+                description: "شجرة دائمة الخضرة سريعة النمو، تعمل كمصد طبيعي للرياح وتطرد الحشرات الضارة بيئياً.",
+                tip: "تحتاج مساحة كافية لنمو الجذور بعيداً عن الجدران."
+            },
+            {
+                id: 4,
+                name: "صبار الألوفيرا",
+                emoji: "🌵",
+                location: ["indoor", "outdoor"],
+                locationLabel: "داخلي مشمس / خارجي",
+                water: "low",
+                waterLabel: "قليل جداً (كل 10-14 يوماً)",
+                goal: ["air", "ornamental"],
+                goalLabel: "تنقية الهواء • زينة",
+                co2: 6,
+                description: "نبات عصاري يتحمل العطش والحرارة، يطلق الأكسجين ليلاً ويحتوي على جل طبيعي مفيد.",
+                tip: "تجنب الري الزائد حتى لا تتعفن الجذور."
+            },
+            {
+                id: 5,
+                name: "الجهنمية (المجنونة)",
+                emoji: "🌺",
+                location: ["outdoor"],
+                locationLabel: "خارجي مشمس (أسوار وشرفات)",
+                water: "low",
+                waterLabel: "قليل (بعد ثبات الجذور)",
+                goal: ["shade", "ornamental"],
+                goalLabel: "ظل وتشجير • زينة وعطرية",
+                co2: 14,
+                description: "نبات متسلق مزهر بألوان زاهية طوال العام تقريباً، يعشق الشمس المباشرة ويزين الأسوار.",
+                tip: "تقليل الري قليلاً يحفزها على إنتاج أزهار أكثر كثافة."
+            },
+            {
+                id: 6,
+                name: "الريحان السعودي",
+                emoji: "🌿",
+                location: ["indoor", "outdoor"],
+                locationLabel: "داخلي مضيء / خارجي",
+                water: "medium",
+                waterLabel: "متوسط (يوم بعد يوم)",
+                goal: ["air", "ornamental"],
+                goalLabel: "تنقية الهواء • زينة وعطرية",
+                co2: 9,
+                description: "نبات عطري محبوب يضفي رائحة زكية للمكان، وسهل الزراعة في الأصص المنزلية.",
+                tip: "قص القمم النامية بانتظام يجعل النبات أكثر كثافة وتفرعاً."
+            }
+        ];
+
+        // حالة الفلاتر الحالية
+        let currentFilters = {
+            location: 'all',
+            water: 'all',
+            goal: 'all'
+        };
+
+        // تحديث الفلاتر عند النقر على الأزرار
+        function setFilter(category, value, btnElement) {
+            currentFilters[category] = value;
+
+            const parentContainer = btnElement.parentElement;
+            const buttons = parentContainer.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-forest', 'text-white', 'border-forest', 'active-filter');
+                btn.classList.add('bg-offWhite', 'text-slate-700', 'border-slate-200');
+            });
+
+            btnElement.classList.remove('bg-offWhite', 'text-slate-700', 'border-slate-200');
+            btnElement.classList.add('bg-forest', 'text-white', 'border-forest', 'active-filter');
+
+            recommendPlants(false);
+        }
+
+        // إعادة ضبط الفلاتر
+        function resetFilters() {
+            currentFilters = { location: 'all', water: 'all', goal: 'all' };
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.value === 'all') {
+                    btn.classList.remove('bg-offWhite', 'text-slate-700', 'border-slate-200');
+                    btn.classList.add('bg-forest', 'text-white', 'border-forest', 'active-filter');
+                } else {
+                    btn.classList.remove('bg-forest', 'text-white', 'border-forest', 'active-filter');
+                    btn.classList.add('bg-offWhite', 'text-slate-700', 'border-slate-200');
+                }
+            });
+            recommendPlants(true);
+        }
+
+        // عرض النباتات المطابقة
+        function recommendPlants(showToastMsg = false) {
+            const grid = document.getElementById('plantsGrid');
+            const summaryText = document.getElementById('filterSummaryText');
+
+            const filtered = plantsDatabase.filter(plant => {
+                const matchLoc = currentFilters.location === 'all' || plant.location.includes(currentFilters.location);
+                const matchWater = currentFilters.water === 'all' || plant.water === currentFilters.water;
+                const matchGoal = currentFilters.goal === 'all' || plant.goal.includes(currentFilters.goal);
+                return matchLoc && matchWater && matchGoal;
+            });
+
+            summaryText.innerHTML = `تم العثور على <span class="font-bold text-forest">${filtered.length} نباتات</span> مطابقة لاختياراتك.`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-forest/10 shadow-eco">
+                        <div class="text-4xl mb-3">🔍</div>
+                        <h3 class="font-heading font-bold text-lg text-forest mb-2">لا توجد نباتات مطابقة تماماً لكل الفلاتر</h3>
+                        <p class="text-slate-500 text-sm mb-5">جربي تغيير احتياج الري أو الموقع للحصول على ترشيحات بديلة.</p>
+                        <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-forest text-white font-bold text-xs cursor-pointer">عرض جميع النباتات</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(plant => `
+                <div class="bg-white rounded-3xl p-6 shadow-eco hover:shadow-eco-hover transition-all border border-forest/5 flex flex-col justify-between fade-in-up">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-softMint flex items-center justify-center text-3xl">
+                                ${plant.emoji}
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-offWhite text-forest border border-forest/10 text-[11px] font-bold">
+                                امتصاص ${plant.co2} كجم CO₂
+                            </span>
+                        </div>
+
+                        <h3 class="font-heading font-extrabold text-xl text-forest mb-2">${plant.name}</h3>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">${plant.description}</p>
+
+                        <div class="space-y-2 text-xs bg-offWhite p-3.5 rounded-2xl border border-slate-100 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">📍 الموقع:</span>
+                                <span class="font-bold text-forest">${plant.locationLabel}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">💧 الري:</span>
+                                <span class="font-bold text-emeraldEco">${plant.waterLabel}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">🎯 الفائدة:</span>
+                                <span class="font-bold text-warmGold">${plant.goalLabel}</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-slate-500 italic mb-5">💡 ${plant.tip}</p>
+                    </div>
+
+                    <button type="button" onclick="quickAddPlantToGarden('${plant.name}', ${plant.co2})" class="w-full py-3 px-4 rounded-xl bg-softMint hover:bg-forest text-forest hover:text-white font-heading font-bold text-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>+ أضف لحديقتي</span>
+                    </button>
+                </div>
+            `).join('');
+
+            if (showToastMsg) {
+                showToast(`تم تحديث الترشيحات (${filtered.length} نباتات مناسبة) 🌿`);
+            }
+        }
+
+        // ==========================================
+        // 2. قاعدة بيانات طبيب النباتات الذكي
+        // ==========================================
+        const symptomsDatabase = {
+            yellowLeaves: {
+                title: "اصفرار الأوراق",
+                badge: "نسبة الثقة بالتشخيص: 94%",
+                diagnosis: "غالباً ما يشير إلى الإفراط في الري (زيادة الماء) أو نقص عنصر النيتروجين في التربة.",
+                rootCause: "تجمع المياه حول الجذور يمنعها من التنفس ويؤدي إلى اختناقها واصفرار الأوراق القديمة.",
+                steps: [
+                    "أوقفي الري فوراً لمدة 3 إلى 5 أيام حتى تجف الطبقة العلوية من التربة (بعمق 3 سم).",
+                    "تأكدي من وجود فتحات تصريف مفتوحة أسفل الأصيص وعدم تراكم الماء في الصحن.",
+                    "أضيفي سماداً عضوياً خفيفاً (كمبوست) مرة واحدة شهرياً لتعويض العناصر الغذائية."
+                ],
+                ecoTip: "استخدمي ماء سلق الخضروات (بعد أن يبرد وبدون ملح) كسماد طبيعي غني بالمعادن!"
+            },
+            wiltDespiteWater: {
+                title: "ذبول رغم الري",
+                badge: "نسبة الثقة بالتشخيص: 96%",
+                diagnosis: "اختناق الجذور أو تعفنها بسبب سوء تصريف التربة، أو ارتفاع مفاجئ في حرارة الجو.",
+                rootCause: "عندما تتلف الجذور بسبب الرطوبة الزائدة، تعجز عن امتصاص الماء رغم وجوده في التربة.",
+                steps: [
+                    "افحصي تصريف الأصيص وتأكدي من خروج الماء الزائد بحرية من الأسفل.",
+                    "انقلي النبات إلى مكان معتدل الحرارة وجيد التهوية بعيداً عن الشمس الحارقة.",
+                    "خففي التربة السطحية برفق للسماح بدخول الأكسجين إلى منطقة الجذور."
+                ],
+                ecoTip: "إضافة القليل من البيرلايت أو الرمل الزراعي للتربة يحسن التهوية ويمنع تعفن الجذور."
+            },
+            brownTips: {
+                title: "بقع بنية أو جفاف الأطراف",
+                badge: "نسبة الثقة بالتشخيص: 91%",
+                diagnosis: "انخفاض الرطوبة الجوية أو التعرض المباشر لتيارات الهواء الساخن والمكيفات.",
+                rootCause: "تفقد أطراف الأوراق الماء بسرعة أكبر مما تستطيع الجذور تعويضه في الأجواء الجافة.",
+                steps: [
+                    "أبعدي النبات عن فتحات التكييف المباشرة أو الزجاج شديد الحرارة.",
+                    "رشي أوراق النبات برذاذ الماء الفاتر صباحاً لرفع الرطوبة المحيطة.",
+                    "قومي بقص الأطراف الجافة بمقص نظيف بزاوية مائلة لتحسين مظهر النبات."
+                ],
+                ecoTip: "تجميع النباتات بالقرب من بعضها يخلق مناخاً رطباً مشتركاً يقلل استهلاك الماء."
+            },
+            slowGrowth: {
+                title: "بطء النمو",
+                badge: "نسبة الثقة بالتشخيص: 92%",
+                diagnosis: "نقص الإضاءة الكافية أو حاجة النبات إلى التسميد العضوي أو أصيص أوسع.",
+                rootCause: "قلة الضوء تقلل عملية البناء الضوئي، كما أن استهلاك عناصر التربة يبطئ تكوين أوراق جديدة.",
+                steps: [
+                    "انقلي النبات إلى موقع أكثر إضاءة (قرب نافذة مضيئة دون شمس حارقة).",
+                    "نظفي الأوراق من الغبار بقطعة قماش مبللة لتمكينها من امتصاص الضوء بكفاءة.",
+                    "أضيفي سماداً عضوياً متوازناً خلال موسم النمو في الربيع والصيف."
+                ],
+                ecoTip: "تدوير الأصيص ربع دورة أسبوعياً يضمن نمواً متوازناً لجميع جوانب النبات نحو الضوء."
+            }
+        };
+
+        function diagnoseSymptom(symptomKey, btnElement) {
+            document.querySelectorAll('.symptom-btn').forEach(btn => {
+                btn.classList.remove('bg-forest', 'text-white', 'border-forest', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-800', 'border-transparent', 'shadow-eco');
+                const titleEl = btn.querySelector('span.font-heading');
+                if (titleEl) titleEl.classList.add('text-forest');
+            });
+
+            if (btnElement) {
+                btnElement.classList.remove('bg-white', 'text-slate-800', 'border-transparent', 'shadow-eco');
+                btnElement.classList.add('bg-forest', 'text-white', 'border-forest', 'shadow-md');
+                const titleEl = btnElement.querySelector('span.font-heading');
+                if (titleEl) titleEl.classList.remove('text-forest');
+            }
+
+            const data = symptomsDatabase[symptomKey];
+            const card = document.getElementById('diagnosisResultCard');
+
+            card.classList.remove('fade-in-up');
+            void card.offsetWidth;
+            card.classList.add('fade-in-up');
+
+            card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                    <span class="px-3.5 py-1.5 rounded-full bg-softMint text-forest font-bold text-xs">
+                        🤖 ${data.badge}
+                    </span>
+                    <span class="text-xs font-bold text-emeraldEco">علاج بيئي آمن 100%</span>
+                </div>
+
+                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-forest mb-3">
+                    التشخيص: ${data.title}
+                </h3>
+
+                <div class="bg-offWhite p-4 rounded-2xl border border-forest/10 mb-5 space-y-2">
+                    <p class="text-sm text-slate-800"><strong>النتيجة:</strong> ${data.diagnosis}</p>
+                    <p class="text-xs text-slate-600"><strong>السبب العلمي:</strong> ${data.rootCause}</p>
+                </div>
+
+                <h4 class="font-heading font-bold text-base text-forest mb-3">خطوات العلاج المقترحة:</h4>
+                <ol class="space-y-3 mb-6">
+                    ${data.steps.map((step, index) => `
+                        <li class="flex items-start gap-3 text-sm text-slate-700">
+                            <span class="w-6 h-6 rounded-full bg-emeraldEco text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                ${index + 1}
+                            </span>
+                            <span class="leading-relaxed">${step}</span>
+                        </li>
+                    `).join('')}
+                </ol>
+
+                <div class="bg-amber-50 border border-warmGold/30 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-xl">🌱</span>
+                    <div class="text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-warmGold block mb-0.5">بديل صديق للبيئة:</strong>
+                        ${data.ecoTip}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 3. حاسبة الأثر البيئي وسجل الشتلات
+        // ==========================================
+        let mySeedlings = [
+            { id: 101, name: "سدرة الحديقة", co2: 22, date: "اليوم" },
+            { id: 102, name: "بوتس المكتب", co2: 8, date: "أمس" },
+            { id: 103, name: "جهنمية المدخل", co2: 12, date: "قبل 3 أيام" }
+        ];
+
+        let careTasks = [
+            { id: 1, text: "فحص رطوبة التربة قبل الري الصباحي", done: true },
+            { id: 2, text: "التأكد من وصول إضاءة كافية للنباتات الداخلية", done: true },
+            { id: 3, text: "إزالة الأوراق الجافة وتنظيف حوض الشتلة", done: false }
+        ];
+
+        function renderTracker() {
+            const totalSeedlings = mySeedlings.length;
+            const totalCo2 = mySeedlings.reduce((sum, item) => sum + item.co2, 0);
+            const totalOxygen = Math.round(totalCo2 * 0.73);
+            const completedTasks = careTasks.filter(t => t.done).length;
+            const tasksPercent = careTasks.length > 0 ? Math.round((completedTasks / careTasks.length) * 100) : 0;
+
+            document.getElementById('statSeedlingsCount').textContent = totalSeedlings;
+            document.getElementById('statCo2Count').textContent = totalCo2;
+            document.getElementById('statOxygenCount').textContent = totalOxygen;
+            document.getElementById('statTasksPercent').textContent = `${tasksPercent}%`;
+
+            const listEl = document.getElementById('seedlingsList');
+            if (mySeedlings.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-slate-400 text-sm py-6">لا توجد شتلات مسجلة حالياً. أضيفي أول شتلة بالأعلى!</p>`;
+            } else {
+                listEl.innerHTML = mySeedlings.map(item => `
+                    <div class="flex items-center justify-between p-3.5 rounded-2xl bg-offWhite border border-slate-200/70 hover:border-emeraldEco/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-softMint text-forest flex items-center justify-center text-lg">🌱</span>
+                            <div>
+                                <h4 class="font-heading font-bold text-sm text-forest">${item.name}</h4>
+                                <span class="text-[11px] text-slate-500">تاريخ الغرس: ${item.date} • امتصاص ${item.co2} كجم CO₂/سنة</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeSeedling(${item.id})" class="p-2 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer" title="حذف الشتلة">
+                            ✕
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const tasksEl = document.getElementById('careTasksList');
+            tasksEl.innerHTML = careTasks.map(task => `
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${task.done ? 'bg-softMint/40 border-emeraldEco/30' : 'bg-offWhite border-slate-200/70 hover:border-emeraldEco/40'}">
+                    <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleCareTask(${task.id})" class="w-5 h-5 rounded accent-forest cursor-pointer">
+                    <span class="text-sm font-medium ${task.done ? 'line-through text-slate-400' : 'text-slate-700'}">
+                        ${task.text}
+                    </span>
+                </label>
+            `).join('');
+        }
+
+        function handleAddSeedling(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('seedlingNameInput');
+            const typeSelect = document.getElementById('seedlingTypeSelect');
+
+            const name = nameInput.value.trim();
+            const co2 = parseInt(typeSelect.value, 10) || 10;
+
+            if (!name) return;
+
+            mySeedlings.unshift({
+                id: Date.now(),
+                name: name,
+                co2: co2,
+                date: "الآن"
+            });
+
+            nameInput.value = '';
+            renderTracker();
+            showToast(`تم تسجيل "${name}" في حديقتك الذكية! 🌱`);
+        }
+
+        function quickAddPlantToGarden(plantName, co2Value) {
+            mySeedlings.unshift({
+                id: Date.now(),
+                name: plantName,
+                co2: co2Value,
+                date: "الآن"
+            });
+            renderTracker();
+            showToast(`تمت إضافة "${plantName}" إلى حاسبة الأثر البيئي! 🌿`);
+        }
+
+        function removeSeedling(id) {
+            mySeedlings = mySeedlings.filter(s => s.id !== id);
+            renderTracker();
+            showToast("تم تحديث سجل الشتلات.");
+        }
+
+        function toggleCareTask(id) {
+            careTasks = careTasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            renderTracker();
+        }
+
+        function focusSeedlingInput() {
+            setTimeout(() => {
+                const input = document.getElementById('seedlingNameInput');
+                if (input) input.focus();
+            }, 400);
+        }
+
+        // ==========================================
+        // 4. أدوات مساعدة (القائمة، الإشعارات)
+        // ==========================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            recommendPlants(false);
+            diagnoseSymptom('yellowLeaves', document.querySelector('.symptom-btn'));
+            renderTracker();
+        });
+    </script>
+</body>
+</html>
